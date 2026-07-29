@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BIOL 2401 Section 1101 (M/W) student progress tracker for lecture, lab, exams, and Notebook LM due dates."
+    />
+    <title>BIOL 2401 1101 Progress Tracker | A&P 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Spline+Sans+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="top-strip" aria-label="Course notice">
+      <div class="marquee">
+        <span>BIOL 2401 - Section 1101 M/W</span>
+        <span>Fall 2026 Semester</span>
+        <span>Lecture + Lab + Notebook LM</span>
+        <span>Track your progress every day</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="BIOL 2401 Home">
+        <span class="brand-mark">2401</span>
+        <span>BIOL 2401-1101</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="#timer">Timer</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#notebook">Notebook LM</a>
+        <a href="#footer">Credits</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">BIOL 2401 Section 1101 (M/W) · Fall 2026</p>
+          <h1>Anatomy & Physiology I</h1>
+          <p class="hero-lede">
+            Classes, lecture exams (LE1–LE4 & Final), lab practicals (LP1–LP4), and Notebook LM activities tailored to your Monday/Wednesday schedule.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="#tracker">Start tracking</a>
+            <a class="button secondary" href="#notebook">Notebook due dates</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal delay-1" aria-label="Current progress summary">
+          <p class="panel-kicker">Live checklist</p>
+          <div class="progress-orbit" aria-hidden="true">
+            <svg viewBox="0 0 120 120" role="img">
+              <circle class="track" cx="60" cy="60" r="48"></circle>
+              <circle class="meter" cx="60" cy="60" r="48"></circle>
+            </svg>
+            <div>
+              <strong id="progressPercent">0%</strong>
+              <span>complete</span>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <span><b id="completedCount">0</b> done</span>
+            <span><b id="remainingCount">0</b> left</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="timer-band reveal delay-1" id="timer" aria-label="Live course timer">
+        <div class="timer-cell timer-now">
+          <p class="panel-kicker">Live now</p>
+          <strong id="liveClock" aria-live="off">--:--:--</strong>
+          <span id="liveDate">Loading current time…</span>
+        </div>
+
+        <div class="timer-cell timer-count">
+          <p class="panel-kicker" id="countdownLabel">Counting down to the final exam</p>
+          <div class="countdown" id="countdown" role="timer" aria-live="off">
+            <div><b id="cdDays">--</b><span>days</span></div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div><b id="cdHours">--</b><span>hrs</span></div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div><b id="cdMins">--</b><span>min</span></div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div><b id="cdSecs">--</b><span>sec</span></div>
+          </div>
+          <p class="timer-note" id="timerNote">Classes start Monday, Aug 24, 2026 · Final exam Mon, Dec 07, 2026</p>
+        </div>
+
+        <div class="timer-cell timer-progress">
+          <p class="panel-kicker">Course timeline</p>
+          <div class="time-bar"><span id="timeBarFill"></span></div>
+          <div class="time-meta">
+            <span id="timeElapsed">Day 0 of 106</span>
+            <span id="timePercent">0%</span>
+          </div>
+          <p class="time-next" id="timeNext">Next activity: —</p>
+        </div>
+      </section>
+
+      <section class="stats-band" aria-label="Course totals">
+        <article>
+          <span id="totalCount">0</span>
+          <p>Total activities</p>
+        </article>
+        <article>
+          <span id="examCount">0</span>
+          <p>Lecture & lab exams</p>
+        </article>
+        <article>
+          <span id="notebookCount">0</span>
+          <p>Notebook LM due dates</p>
+        </article>
+        <article>
+          <span id="nextDueText">--</span>
+          <p>Next due date</p>
+        </article>
+      </section>
+
+      <section class="controls-section" id="tracker">
+        <div class="section-heading">
+          <p class="eyebrow">Section 1101 (M/W) Schedule</p>
+          <h2>Student Activity Timeline</h2>
+        </div>
+
+        <div class="controls" aria-label="Tracker controls">
+          <label class="search-field">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Cells, tissues, exam, Notebook LM..." />
+          </label>
+
+          <div class="segmented" role="group" aria-label="Activity type filter">
+            <button class="active" data-type="all" type="button">All</button>
+            <button data-type="class" type="button">Classes</button>
+            <button data-type="lecture-exam" type="button">Lecture exams</button>
+            <button data-type="lab-exam" type="button">Lab exams</button>
+            <button data-type="notebook" type="button">Notebook LM</button>
+          </div>
+
+          <label class="select-field">
+            <span>Status</span>
+            <select id="statusFilter">
+              <option value="all">All activities</option>
+              <option value="future">Future</option>
+              <option value="today">Due today</option>
+              <option value="overdue">Overdue</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+
+          <button class="button ghost" id="resetButton" type="button">Reset tracker</button>
+        </div>
+
+        <div class="tracker-layout">
+          <aside class="next-card" aria-label="Next open activities">
+            <p class="panel-kicker">Next up</p>
+            <div id="nextList"></div>
+            <div class="status-legend" aria-label="Status key">
+              <span class="dot future"></span>Future
+              <span class="dot pending"></span>Pending
+              <span class="dot in-progress"></span>In&nbsp;progress
+              <span class="dot done"></span>Done
+            </div>
+            <p class="save-note">Your progress is saved on this device only.</p>
+          </aside>
+          <div class="timeline" id="timeline" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="notebook-section" id="notebook">
+        <div class="section-heading">
+          <p class="eyebrow">Notebook LM Deliverables</p>
+          <h2>Notebook LM Due Dates</h2>
+        </div>
+        <div class="notebook-grid" id="notebookGrid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div>
+        <p class="footer-title">BIOL 2401 Section 1101 Progress Tracker</p>
+        <p>Built by Dr. Victor Garcia M</p>
+      </div>
+      <img src="VHGM%20pic%20foto.PNG" alt="Portrait of Dr. Victor Garcia M" />
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
